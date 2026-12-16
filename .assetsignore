@@ -1,0 +1,7 @@
+src
+wrangler.jsonc
+.git
+.github
+node_modules
+README.md
+index.html.zip
