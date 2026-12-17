@@ -127,14 +127,35 @@ function danhSach(url) {
   return json({ de: ds });
 }
 
+const ORIGINS = ['https://vothithuytien271201-spec.github.io'];
+function cors(req, res) {
+  const o = req.headers.get('Origin');
+  if (!o || !ORIGINS.includes(o)) return res;
+  const r = new Response(res.body, res);
+  r.headers.set('Access-Control-Allow-Origin', o);
+  r.headers.set('Vary', 'Origin');
+  return r;
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/')) {
+      const o = req.headers.get('Origin');
+      if (req.method === 'OPTIONS') {
+        if (!o || !ORIGINS.includes(o)) return new Response(null, { status: 403 });
+        return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin' } });
+      }
+      return cors(req, await api(req, env, url));
+    }
+    return env.ASSETS.fetch(req);
+  }
+};
+
+async function api(req, env, url) {
     if (url.pathname === '/api/goi-y' && req.method === 'POST') return goiY(req, env);
     if (url.pathname === '/api/de' && req.method === 'GET') return danhSach(url);
     if (url.pathname === '/api/thuc-hanh' && req.method === 'POST') return thucHanh(req, env);
     if (url.pathname === '/api/thuc-hanh' && req.method === 'GET') return json({ co: !!TH[url.searchParams.get('bai')] });
-    if (url.pathname.startsWith('/api/')) return json({ loi: 'Không tìm thấy.' }, 404);
-    return env.ASSETS.fetch(req);
-  }
-};
+    return json({ loi: 'Không tìm thấy.' }, 404);
+}

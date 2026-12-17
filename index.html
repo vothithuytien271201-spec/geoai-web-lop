@@ -4005,11 +4005,11 @@ function gbDesc(){var P=[],L=[],out=[];st.objs.forEach(function(o){if(o.hid||o.a
 window.gbDesc=gbDesc;
 var AIH={};function aiKey(){for(var k in BDI)if(BDI[k]===st.les)return k;return null}
 window.aiTH=function(){var k=aiKey(),s0=AIH[k]||{b:0,m:0},q=($('aiq')||{}).value||'',o=$('air');o.innerHTML='<i>Đang xem hình của em…</i>';
- fetch('/api/thuc-hanh',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({bai:k,mo_ta:gbDesc(),cau_hoi:q,truoc_buoc:s0.b,truoc_muc:s0.m,ma:(function(){try{return localStorage.getItem('gy_ma')||''}catch(e){return ''}})()})})
+ fetch((window.GAB_API||'')+'/api/thuc-hanh',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({bai:k,mo_ta:gbDesc(),cau_hoi:q,truoc_buoc:s0.b,truoc_muc:s0.m,ma:(function(){try{return localStorage.getItem('gy_ma')||''}catch(e){return ''}})()})})
  .then(function(r){return r.json()}).then(function(r){if(r.loi){o.innerHTML='<div class="pno">'+esc(r.loi)+'</div>';return}
   if(r.loai==='buoc'){AIH[k]={b:r.buoc,m:r.muc};o.innerHTML='<div class="pok"><small>Bước '+r.buoc+'/'+r.tong+' · gợi ý mức '+r.muc+'/3</small><br>'+(window.mj?mj(esc(r.noi_dung)):esc(r.noi_dung))+'</div>'}
   else o.innerHTML='<div class="pok">'+(window.mj?mj(esc(r.noi_dung)):esc(r.noi_dung))+'</div>'}).catch(function(){o.innerHTML='<div class="pno">Chưa kết nối được máy chủ.</div>'})};
-function aiBox(){var k=aiKey(),P=$('gbles');if(!k||!P||!/^https?:$/.test(location.protocol))return;fetch('/api/thuc-hanh?bai='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():{co:false}}).then(function(r){if(!r.co||aiKey()!==k||$('aiq'))return;var d=document.createElement('div');d.style.cssText='margin-top:12px;padding:10px;border:1px dashed #f97316;border-radius:10px';
+function aiBox(){var k=aiKey(),P=$('gbles');if(!k||!P||!/^https?:$/.test(location.protocol))return;fetch((window.GAB_API||'')+'/api/thuc-hanh?bai='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():{co:false}}).then(function(r){if(!r.co||aiKey()!==k||$('aiq'))return;var d=document.createElement('div');d.style.cssText='margin-top:12px;padding:10px;border:1px dashed #f97316;border-radius:10px';
  d.innerHTML='<b>AI gợi ý</b> <small>(chỉ dùng gợi ý thầy cô đã duyệt)</small><textarea id="aiq" rows="2" style="width:100%;box-sizing:border-box;margin:6px 0;border:1px solid var(--bd);border-radius:8px;padding:6px;font:inherit" placeholder="Em muốn hỏi gì? Có thể để trống để AI xem hình và gợi ý bước tiếp."></textarea><button class="btn" onclick="aiTH()">AI gợi ý</button><div id="air" style="margin-top:8px"></div>';P.appendChild(d)}).catch(function(){})}
 function panel(){var P=$('gbles'),l=st.les==null?null:GL[st.les];applyTools();if(!l){P.style.display='none';return}P.style.display='block';var M=l.emb&&window.mj?window.mj:function(x){return x},h='<div class="gk">'+l.ref+'</div><h3>'+M(l.t)+'</h3><p class="gm">'+M(l.mt)+'</p><ol class="gst">';l.steps.forEach(function(s){h+='<li>'+M(s)+'</li>'});h+='</ol>';if(l.ex&&l.ex.length)h+='<div class="rd">'+l.ex.join('<br>')+'</div>';h+='<div class="tzact"><button class="btn" onclick="gbRes()">'+(l.emb?'Xem hình mẫu':'Xem hình vẽ sẵn')+'</button><button class="btn g" onclick="gbBlank()">'+(l.emb?'Làm lại':'Làm từ đầu')+'</button>'+(l.emb?'':'<button class="btn g" onclick="gbCat()">Danh sách bài</button>')+'</div>';P.innerHTML=h;aiBox()}
 function load(f,vw){st.objs=[];st.next=1;st.pc=0;st.tmp=[];st.hist=[];st.tool='move';st.sel=null;if(vw)viewTo(vw);if(f)f();sliderUI();draw()}
@@ -5078,7 +5078,7 @@ function card(ds){var old=document.getElementById('gyc');if(old)old.remove();if(
  k.appendChild(d);window.__GY=ds}
 window.gyAsk=function(i){var p=window.__GY[i],s=ST[p.id]||{b:0,m:0},m=(document.getElementById('gym').value||'').trim();try{localStorage.setItem('gy_ma',m)}catch(x){}
  var st=document.getElementById('gys'+i);st.textContent='Đang xem bài của em...';
- fetch('/api/goi-y',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,ma:m,bai_lam:document.getElementById('gyt'+i).value,truoc_buoc:s.b,truoc_muc:s.m})})
+ fetch((window.GAB_API||'')+'/api/goi-y',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,ma:m,bai_lam:document.getElementById('gyt'+i).value,truoc_buoc:s.b,truoc_muc:s.m})})
  .then(function(r){return r.json()}).then(function(r){st.textContent='';var o=document.getElementById('gyr'+i);
   if(r.loi){o.innerHTML='<div class="rres">'+e(r.loi)+'</div>';return}
   if(r.xong){ST[p.id]={b:0,m:0};o.innerHTML='<div class="rres"><b>'+e(r.goi_y)+'</b></div>';return}
@@ -5086,7 +5086,7 @@ window.gyAsk=function(i){var p=window.__GY[i],s=ST[p.id]||{b:0,m:0},m=(document.
   o.innerHTML='<div class="rres"><small style="color:var(--mu)">Bước '+r.buoc+'/'+r.tong+' · Gợi ý mức '+r.muc+'/3</small><br><b>'+e(r.goi_y)+'</b>'+(r.muc<3?'<br><small style="color:var(--mu)">Chưa làm được? Bấm "Xin gợi ý" lần nữa để có gợi ý rõ hơn.</small>':'')+'</div>'})
  .catch(function(){st.textContent='Chưa kết nối được máy chủ.'})};
 var o0=window.openL;window.openL=function(ci,li){o0(ci,li);var old=document.getElementById('gyc');if(old)old.remove();
- try{var key=gr+'-'+CAT[gr][ci][2][li][0];fetch('/api/de?bai='+encodeURIComponent(key)).then(function(r){return r.ok?r.json():{de:[]}}).then(function(r){card(r.de||[])}).catch(function(){})}catch(x){}};
+ try{var key=gr+'-'+CAT[gr][ci][2][li][0];fetch((window.GAB_API||'')+'/api/de?bai='+encodeURIComponent(key)).then(function(r){return r.ok?r.json():{de:[]}}).then(function(r){card(r.de||[])}).catch(function(){})}catch(x){}};
 })();
 </script>
 <script>
@@ -5144,7 +5144,7 @@ var _b=window.bldInit;window.bldInit=function(k){var r=_b.apply(this,arguments);
 window.__TDH=T;
 })();
 </script>
-<script>
+<script>window.GAB_API=/workers\.dev$|^localhost$|^127\./.test(location.hostname)?'':'https://geoai-web-lop.geoaibook-hue.workers.dev';</script><script>
 /* Đọc Trang tính kết quả: thử fetch CSV, nếu bị chặn thì dùng JSONP của Google (không cần CORS) */
 window.gabSheet=function(ok,fail){var base='https://docs.google.com/spreadsheets/d/1Cg_BL7jN7t1NL_ZMd2AlL-17BITRrjJYtLqy37OfEe8/gviz/tq?sheet='+encodeURIComponent('Câu trả lời biểu mẫu 1');
  function jsonp(){var cb='__gab'+Date.now(),sc=document.createElement('script'),done=false,to=setTimeout(function(){if(!done){done=true;clean();fail()}},10000);
